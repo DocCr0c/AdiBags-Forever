@@ -26,3 +26,4 @@ Dates are in ISO format.
 ### Upstream issue fixes (2026-12-02)
 
 - Item links: parse links that start with the new quality color code (`|cnIQ4:`) correctly (upstream #1024).
+- Battle pets: read the species ID right after `battlepet:`, so caged pets no longer raise a `GetPetInfoBySpeciesID` error (upstream #1025, #1026).

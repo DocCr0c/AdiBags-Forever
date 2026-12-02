@@ -55,7 +55,9 @@ local PlaySound = _G.PlaySound
 local select = _G.select
 local strjoin = _G.strjoin
 local strsplit = _G.strsplit
+local strmatch = _G.strmatch
 local tinsert = _G.tinsert
+local tonumber = _G.tonumber
 local tostring = _G.tostring
 local tremove = _G.tremove
 local tsort = _G.table.sort
@@ -733,7 +735,9 @@ function containerProto:UpdateContent(bag)
 				end
 				-- Correctly catch battlepets and store their name.
 				if string.match(link, "|Hbattlepet:") then
-					local _, speciesID = strsplit(":", link)
+					-- Read the species right after "battlepet:"; the color code in
+					-- front of the link may contain a colon (upstream issues #1025, #1026).
+					local speciesID = tonumber(strmatch(link, "|Hbattlepet:(%d+)"))
 					name = C_PetJournal.GetPetInfoBySpeciesID(speciesID)
 				end
 				count = addon:GetContainerItemStackCount(bag, slot) or 0
