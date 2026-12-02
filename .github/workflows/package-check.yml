@@ -1,0 +1,31 @@
+name: Package check
+
+# Builds the package for every push and pull request, without uploading
+# anything, so packaging errors show up before a release tag is set.
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package without upload
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -d
+
+      - name: Keep the zip file for testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdiBags-package
+          path: .release/*.zip
+          if-no-files-found: error
