@@ -350,7 +350,7 @@ if addon.hasBankTabs then
 	end
 end
 local updatedReagentBank = {}
-if addon.isRetail then
+if addon.isRetail and addon.hasReagentBank then
 	updatedReagentBank = { [REAGENTBANK_CONTAINER] = true }
 end
 

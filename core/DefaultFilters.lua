@@ -332,10 +332,12 @@ function addon:SetupDefaultFilters()
 				[MISCELLANEOUS] = MISCELLANEOUS,
 				[RECIPE] = RECIPE,
 			}
-			if addon.isBCC then
+			-- GetItemClassInfo returns nil for item classes a client does not have
+			-- (WoW: Forever has no glyphs).
+			if GEM and (addon.isBCC or not addon.isClassic) then
 				values[GEM] = GEM
-			elseif not addon.isClassic then
-				values[GEM] = GEM
+			end
+			if GLYPH and not addon.isBCC and not addon.isClassic then
 				values[GLYPH] = GLYPH
 			end
 
