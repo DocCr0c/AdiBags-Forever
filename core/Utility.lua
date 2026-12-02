@@ -183,6 +183,11 @@ end
 -- ParseItemLink parses an item link for it's distinct attributes and
 -- returns a table with every attribute. Updated as of retail 9.2.7.
 function addon.ParseItemLink(link)
+	-- Newer clients prefix links with a quality color code that contains a
+	-- colon (e.g. "|cnIQ4:|Hitem:..."), so start parsing at the hyperlink.
+	-- AdiBags Forever change, 2026-12-02 (upstream issue #1024).
+	link = strmatch(link, "|H(item:.*)") or link
+
 	-- Parse the first elements that have no variable length
 	local _, itemID, enchantID, gemID1, gemID2, gemID3, gemID4,
 	suffixID, uniqueID, linkLevel, specializationID, modifiersMask,
