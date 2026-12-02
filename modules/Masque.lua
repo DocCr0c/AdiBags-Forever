@@ -35,6 +35,16 @@ local function isMasqueGroupEnabled(group)
 	return not group.db.Disabled
 end
 
+-- Masque 11.2.6 replaced Group:SetCallback with Group:RegisterCallback and
+-- turned SetCallback into a no-op (upstream issue #1029).
+local function registerGroupCallback(group, func, arg)
+	if group.RegisterCallback then
+		group:RegisterCallback(func, arg)
+	else
+		group:SetCallback(func, arg)
+	end
+end
+
 function mod:OnEnable()
 	local Masque = LibStub("Masque", true)
 
@@ -43,9 +53,9 @@ function mod:OnEnable()
 	self.Masque = Masque
 
 	self.BackpackGroup = Masque:Group(addonName, L["Backpack"])
-	self.BackpackGroup:SetCallback(self.OnMasqueGroupChange, self)
+	registerGroupCallback(self.BackpackGroup, self.OnMasqueGroupChange, self)
 	self.BankGroup = Masque:Group(addonName, L["Bank"])
-	self.BankGroup:SetCallback(self.OnMasqueGroupChange, self)
+	registerGroupCallback(self.BankGroup, self.OnMasqueGroupChange, self)
 
 	self.BackpackButtonPool = addon:GetPool("ItemButton")
 	self.BankButtonPool = addon:GetPool("BankItemButton")

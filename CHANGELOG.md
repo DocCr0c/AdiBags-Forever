@@ -22,3 +22,10 @@ Dates are in ISO format.
 - Bank: the bag panel shows the sockets of tabs 2 to 9 and a purchase button based on Blizzard's `BankPanelPurchaseButtonScriptTemplate`; it opens automatically while no tab is purchased.
 - Bank Switcher: pass the bank type to `UseContainerItem`, so items move into the bank.
 - Added the strings "Bank tabs" and the tab purchase hint (English, German).
+
+### Upstream issue fixes (2026-12-02)
+
+- Item links: parse links that start with the new quality color code (`|cnIQ4:`) correctly (upstream #1024).
+- Battle pets: read the species ID right after `battlepet:`, so caged pets no longer raise a `GetPetInfoBySpeciesID` error (upstream #1025, #1026).
+- Masque: register the group callback with `RegisterCallback`; Masque 11.2.6 turned `SetCallback` into a no-op (upstream #1029).
+- Trade goods split by expansion: fall back to the client's expansion name for expansions missing from the list (e.g. Midnight) instead of raising a Lua error.

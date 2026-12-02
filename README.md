@@ -20,6 +20,7 @@ AdiBags Forever shows the contents of your bags in a single window and sorts the
 - Supports the Forever bag layout: backpack, four bags and the reagent bag. Code for the reagent bank and the Warband bank, which Forever does not have, is switched off.
 - Supports the Forever bank: the character bank tabs are shown in the AdiBags bank window. The bag panel of the bank shows the tab sockets (put a bag in or take it out) and a button that purchases the next tab.
 - The upstream "this addon is deprecated" popup is removed.
+- Fixes for known upstream issues (2026-12-02): item links with the new quality color prefix (#1024), caged battle pets (#1025, #1026), Masque skin changes (#1029) and trade goods from expansions missing from the expansion list.
 
 Changes are dated in [CHANGELOG.md](CHANGELOG.md). Modification notice: this repository contains modified versions of the AdiBags source files, changed from 2026-12-02 on.
 
