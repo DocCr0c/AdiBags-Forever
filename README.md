@@ -15,7 +15,7 @@ AdiBags Forever shows the contents of your bags in a single window and sorts the
 
 ## What is different from AdiBags
 
-- Loads on WoW: Forever only (`AdiBags_Forever.toc`). The TOC files for Retail and the Classic flavours are removed.
+- Loads on WoW: Forever only (`AdiBags_Camelot.toc`; `Camelot` is the internal game type name of Forever). The TOC files for Retail and the Classic flavours are removed.
 - Detects the Forever client (`WOW_PROJECT_CAMELOT`) and uses the retail code paths.
 - Supports the Forever bag layout: backpack, four bags and the reagent bag. Code for the reagent bank and the Warband bank, which Forever does not have, is switched off.
 - Supports the Forever bank: the character bank tabs are shown in the AdiBags bank window. The bag panel of the bank shows the tab sockets (put a bag in or take it out) and a button that purchases the next tab.
