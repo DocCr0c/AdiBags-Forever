@@ -336,7 +336,7 @@ local function GetOptions()
 		name = addonName..' DEV',
 		--@end-debug@
 		--[===[@non-debug@
-		name = addonName..' @project-version@',
+		name = 'AdiBags Forever @project-version@',
 		--@end-non-debug@]===]
 		type = 'group',
 		handler = addon:GetOptionHandler(addon),
@@ -729,7 +729,7 @@ local function GetOptions()
 		},
 		plugins = {}
 	}
-	if addon.isRetail then
+	if addon.isRetail and addon.hasReagentBank then
 		options["args"]["bags"]["args"]["automatically"]["args"]["autoDeposit"] = {
 			name = L["Deposit reagents"],
 			desc = L["Automtically deposit all reagents into the reagent bank when you talk to the banker."],

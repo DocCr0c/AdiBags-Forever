@@ -15,7 +15,7 @@ AdiBags Forever shows the contents of your bags in a single window and sorts the
 
 ## What is different from AdiBags
 
-- Loads on WoW: Forever only (`AdiBags_Forever.toc`). The TOC files for Retail and the Classic flavours are removed.
+- Loads on WoW: Forever only (`AdiBags_Camelot.toc`; `Camelot` is the internal game type name of Forever). The TOC files for Retail and the Classic flavours are removed.
 - Detects the Forever client (`WOW_PROJECT_CAMELOT`) and uses the retail code paths.
 - Supports the Forever bag layout: backpack, four bags and the reagent bag. Code for the reagent bank and the Warband bank, which Forever does not have, is switched off.
 - Supports the Forever bank: the character bank tabs are shown in the AdiBags bank window. The bag panel of the bank shows the tab sockets (put a bag in or take it out) and a button that purchases the next tab.
@@ -38,14 +38,14 @@ Configuration: `/adibags`, the Blizzard options panel, or right-click on an empt
 
 ## Known limitations
 
-- **Bank:** tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown. Bank tab support has not been tested in game yet.
+- **Bank:** the bank tab support has not been tested in game yet. If something does not work at the bank, please [open an issue](https://github.com/DocCr0c/AdiBags-Forever/issues). Tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown.
 - **Keyring:** the Forever keyring is not shown in the AdiBags window yet.
 - **Settings:** during the Forever beta the client did not load saved addon settings after a restart. If your AdiBags settings reset on every login, that is a client issue, not an AdiBags one.
 - The port has only been tested on WoW: Forever. Plugins written for AdiBags may need their own updates.
 
 ## Reporting bugs
 
-Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
+Found a bug? Open a [GitHub issue](https://github.com/DocCr0c/AdiBags-Forever/issues), or use the [bug report form](https://docs.google.com/forms/d/e/1FAIpQLSewSHpIEYKKaTF8sMD3wg73Qafk19ojekD3dWjMPoQEAcBWvg/viewform) if you don't have a GitHub account. Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
 
 ## License
 

@@ -1,36 +1,33 @@
 name: Package and release
 
-# we need to let GitHub know _when_ we want to release, typically only when we create a new tag.
-# this will target only tags, and not all pushes to the master branch.
-# this part can be heavily customized to your liking, like targeting only tags that match a certain word,
-# other branches or even pullrequests.
+# Runs only when a tag is pushed (for example "1.0.0"). Nothing is uploaded
+# for ordinary pushes or pull requests.
 on:
   push:
     tags:
       - '**'
 
-# a workflow is built up as jobs, and within these jobs are steps
 jobs:
-
-  # "release" is a job, you can name it anything you want
   release:
-
-    # we can run our steps on pretty much anything, but the "ubuntu-latest" image is a safe bet
     runs-on: ubuntu-latest
 
     env:
-      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}  # "GITHUB_TOKEN" is a secret always provided to the workflow
-                                                 # for your own token, the name cannot start with "GITHUB_"
+      # Always provided by GitHub; used to create the GitHub release with the zip file.
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+      # CurseForge API token (repository secret). Without it, nothing is uploaded to CurseForge.
+      CF_API_KEY: ${{ secrets.CF_API_KEY }}
 
-    # "steps" holds a list of all the steps needed to package and release our AddOn
+    permissions:
+      contents: write
+
     steps:
-
-      # we first have to clone the AddOn project, this is a required step
       - name: Clone project
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # gets git history for changelogs
+          fetch-depth: 0  # full history for the packager's version and changelog
 
-      # once cloned, we just run the GitHub Action for the packager project
       - name: Package and release
-        uses: BigWigsMods/packager@v2.0.8
+        uses: BigWigsMods/packager@v2
+        with:
+          # CurseForge project ID from the repository variable CF_PROJECT_ID.
+          args: ${{ vars.CF_PROJECT_ID && format('-p {0}', vars.CF_PROJECT_ID) || '' }}

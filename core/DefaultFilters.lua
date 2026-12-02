@@ -59,6 +59,7 @@ function addon:SetupDefaultFilters()
 	local JEWELRY = L['Jewelry']
 	local EQUIPMENT = L['Equipment']
 	local AMMUNITION = L['Ammunition']
+	local QUIVER = _G.Enum.ItemClass.Quiver and GetItemClassInfo(_G.Enum.ItemClass.Quiver)
 
 	-- Define global ordering
 	self:SetCategoryOrders{
@@ -229,7 +230,7 @@ function addon:SetupDefaultFilters()
 	do
 		local equipCategories = {
 			INVTYPE_2HWEAPON = WEAPON,
-			INVTYPE_AMMO = MISCELLANEOUS,
+			INVTYPE_AMMO = AMMUNITION, -- AdiBags Forever: own section instead of a second "Miscellaneous"
 			INVTYPE_BAG = MISCELLANEOUS,
 			INVTYPE_BODY = MISCELLANEOUS,
 			INVTYPE_CHEST = ARMOR,
@@ -241,7 +242,7 @@ function addon:SetupDefaultFilters()
 			INVTYPE_HOLDABLE = WEAPON,
 			INVTYPE_LEGS = ARMOR,
 			INVTYPE_NECK = JEWELRY,
-			INVTYPE_QUIVER = MISCELLANEOUS,
+			INVTYPE_QUIVER = AMMUNITION,
 			INVTYPE_RANGED = WEAPON,
 			INVTYPE_RANGEDRIGHT = WEAPON,
 			INVTYPE_RELIC = JEWELRY,
@@ -268,6 +269,11 @@ function addon:SetupDefaultFilters()
 					category = equipCategories[equipSlot] or _G[equipSlot]
 				elseif rule == 'slot' then
 					category = _G[equipSlot]
+				end
+				-- AdiBags Forever: quivers and ammo pouches report INVTYPE_BAG; keep them with the ammunition
+				if equipSlot == "INVTYPE_BAG" and rule == 'category' and slotData.itemId
+					and ((QUIVER and slotData.class == QUIVER) or (C_Item and C_Item.GetItemFamily and bit.band(C_Item.GetItemFamily(slotData.itemId) or 0, 0x3) ~= 0)) then
+					category = AMMUNITION
 				end
 				if category == ARMOR and self.db.profile.armorTypes and slotData.subclass then
 					category = slotData.subclass
@@ -332,10 +338,12 @@ function addon:SetupDefaultFilters()
 				[MISCELLANEOUS] = MISCELLANEOUS,
 				[RECIPE] = RECIPE,
 			}
-			if addon.isBCC then
+			-- GetItemClassInfo returns nil for item classes a client does not have
+			-- (WoW: Forever has no glyphs).
+			if GEM and (addon.isBCC or not addon.isClassic) then
 				values[GEM] = GEM
-			elseif not addon.isClassic then
-				values[GEM] = GEM
+			end
+			if GLYPH and not addon.isBCC and not addon.isClassic then
 				values[GLYPH] = GLYPH
 			end
 
