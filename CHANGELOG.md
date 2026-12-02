@@ -30,7 +30,7 @@ Dates are in ISO format.
 - Masque: register the group callback with `RegisterCallback`; Masque 11.2.6 turned `SetCallback` into a no-op (upstream #1029).
 - Trade goods split by expansion: fall back to the client's expansion name for expansions missing from the list (e.g. Midnight) instead of raising a Lua error.
 - Renamed the TOC files to `AdiBags_Camelot.toc` and `AdiBags_Config_Camelot.toc`. The Forever client loads `_Camelot` TOC files, and the BigWigs packager detects Forever builds only by this suffix.
-- Release packaging: `.pkgmeta` uses `CHANGELOG.md` as the release notes; GitHub workflows package every pushed tag with the BigWigs packager (upload to CurseForge when the project ID and API token are configured) and check the packaging of every push without uploading.
+- Release packaging: `.pkgmeta` uses `CHANGELOG.md` as the release notes; release zips are built locally with the BigWigs packager and uploaded by hand. The repository has no GitHub Actions workflows (the upstream workflows are removed).
 - Fixed load errors found in the first in-game test: the reagent bank update table and the "Deposit reagents" option are only built where the reagent bank exists, and the item category options skip item classes the client does not have (no glyphs on Forever).
 - Item overlays read the item quality through the `C_Container.GetContainerItemInfo` wrapper; the old code read the 4th return value, which is a table field on Forever.
 - `/adibags` enables the bundled options addon `AdiBags_Config` for the character when the client reports it as disabled, then loads it.
