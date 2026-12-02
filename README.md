@@ -1,10 +1,12 @@
 # AdiBags Forever
 
+> **Not maintained.** This port is not published and receives no updates or support. Please use one of the existing WoW: Forever ports of AdiBags on CurseForge instead. The repository is archived and kept only for reference.
+
 **Unofficial port of [AdiBags](https://github.com/AdiAddons/AdiBags) for World of Warcraft: Forever.**
 
 AdiBags Forever shows the contents of your bags in a single window and sorts the items into sections with smart filters. It is the original AdiBags by Adirelle and its contributors, adapted to the WoW: Forever client (patch 1.60.x, `## Interface: 16001`).
 
-> This is not an official AdiBags release. Please do not report problems with this port to the original AdiBags project. Use the issue tracker of this repository instead.
+> This is not an official AdiBags release. Please do not report problems with this port to the original AdiBags project.
 
 ## Credits
 
@@ -38,14 +40,14 @@ Configuration: `/adibags`, the Blizzard options panel, or right-click on an empt
 
 ## Known limitations
 
-- **Bank:** the bank tab support has not been tested in game yet. If something does not work at the bank, please [open an issue](https://github.com/DocCr0c/AdiBags-Forever/issues). Tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown.
+- **Bank:** the bank tab support has not been tested in game yet. Tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown.
 - **Keyring:** the Forever keyring is not shown in the AdiBags window yet.
 - **Settings:** during the Forever beta the client did not load saved addon settings after a restart. If your AdiBags settings reset on every login, that is a client issue, not an AdiBags one.
 - The port has only been tested on WoW: Forever. Plugins written for AdiBags may need their own updates.
 
 ## Reporting bugs
 
-Found a bug? Open a [GitHub issue](https://github.com/DocCr0c/AdiBags-Forever/issues), or use the [bug report form](https://docs.google.com/forms/d/e/1FAIpQLSewSHpIEYKKaTF8sMD3wg73Qafk19ojekD3dWjMPoQEAcBWvg/viewform) if you don't have a GitHub account. Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
+This port is not maintained, so bug reports are not processed. For your own debugging, install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) to see the full error text.
 
 ## License
 

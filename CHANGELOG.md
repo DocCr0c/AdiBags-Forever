@@ -23,6 +23,10 @@ Dates are in ISO format.
 - Bank Switcher: pass the bank type to `UseContainerItem`, so items move into the bank.
 - Added the strings "Bank tabs" and the tab purchase hint (English, German).
 
+### 2026-12-02 (project stopped)
+
+- Project stopped: not published, not maintained. README marks the repository as archived; the bug report form link is removed.
+
 ### Upstream issue fixes (2026-12-02)
 
 - Item links: parse links that start with the new quality color code (`|cnIQ4:`) correctly (upstream #1024).
