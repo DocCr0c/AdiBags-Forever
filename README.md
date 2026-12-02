@@ -45,7 +45,7 @@ Configuration: `/adibags`, the Blizzard options panel, or right-click on an empt
 
 ## Reporting bugs
 
-Open an issue at <https://github.com/DocCr0c/AdiBags-Forever/issues> and use the bug report form. Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
+Found a bug? Open a [GitHub issue](https://github.com/DocCr0c/AdiBags-Forever/issues), or use the [bug report form](https://docs.google.com/forms/d/e/1FAIpQLSewSHpIEYKKaTF8sMD3wg73Qafk19ojekD3dWjMPoQEAcBWvg/viewform) if you don't have a GitHub account. Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
 
 ## License
 
