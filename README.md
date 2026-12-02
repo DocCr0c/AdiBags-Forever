@@ -18,6 +18,7 @@ AdiBags Forever shows the contents of your bags in a single window and sorts the
 - Loads on WoW: Forever only (`AdiBags_Forever.toc`). The TOC files for Retail and the Classic flavours are removed.
 - Detects the Forever client (`WOW_PROJECT_CAMELOT`) and uses the retail code paths.
 - Supports the Forever bag layout: backpack, four bags and the reagent bag. Code for the reagent bank and the Warband bank, which Forever does not have, is switched off.
+- Supports the Forever bank: the character bank tabs are shown in the AdiBags bank window. The bag panel of the bank shows the tab sockets (put a bag in or take it out) and a button that purchases the next tab.
 - The upstream "this addon is deprecated" popup is removed.
 
 Changes are dated in [CHANGELOG.md](CHANGELOG.md). Modification notice: this repository contains modified versions of the AdiBags source files, changed from 2026-12-02 on.
@@ -36,7 +37,7 @@ Configuration: `/adibags`, the Blizzard options panel, or right-click on an empt
 
 ## Known limitations
 
-- **Bank:** in this version the bank still opens in Blizzard's own bank window. Support for Forever's bank tabs is planned.
+- **Bank:** tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown. Bank tab support has not been tested in game yet.
 - **Keyring:** the Forever keyring is not shown in the AdiBags window yet.
 - **Settings:** during the Forever beta the client did not load saved addon settings after a restart. If your AdiBags settings reset on every login, that is a client issue, not an AdiBags one.
 - The port has only been tested on WoW: Forever. Plugins written for AdiBags may need their own updates.
