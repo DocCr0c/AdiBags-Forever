@@ -1,9 +1,7 @@
 name: Feature Request
 description: File a new feature request
 title: "[Feature]: "
-labels: ["Feature", "Pending"]
-assignees:
-  - Cidan
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:

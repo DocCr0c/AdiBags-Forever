@@ -1,57 +1,69 @@
 name: Bug Report
-description: File a bug report
-labels: ["Bug", "Pending"]
-assignees:
-  - Cidan
+description: Report a problem with AdiBags Forever
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please fillout the form below to submit your bug report.
+        Thanks for reporting a problem with AdiBags Forever, the WoW: Forever port of AdiBags.
+        Please report it here and not to the original AdiBags project.
   - type: input
     id: addon-version
     attributes:
-      label: Addon Version
-      description: What version of AdiBags did this error happen on?
-      placeholder: v1.9.xx
+      label: Addon version
+      description: Shown in the options window title (`/adibags`) and in the addon list.
+      placeholder: 1.0.0-beta1
     validations:
       required: true
-  - type: dropdown
-    id: wow-version
+  - type: input
+    id: client-version
     attributes:
-      label: World of Warcraft Version
-      description: What World of Warcraft version did this happen on?
+      label: Game client version
+      description: Shown on the login screen, bottom left.
+      placeholder: 1.60.1
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
       options:
-        - Retail
-        - Retail PTR
-        - Retail Beta
-        - Wrath
-        - Wrath PTR
-        - Classic
-        - Classic PTR
+        - Bags
+        - Bank
+        - Options
+        - Filters or sorting
+        - Other
     validations:
       required: true
   - type: textarea
     id: bug-description
     attributes:
       label: Describe the bug
-      description: Please provide a clear and concise description of what the bug is, and include any stacktraces.
-      placeholder: When opening the bag...
+      description: What happened, and what did you expect to happen? Screenshots help.
+      placeholder: When I open the bank...
     validations:
       required: true
   - type: textarea
     id: steps-to-reproduce
     attributes:
       label: Steps to reproduce
-      description: How can we reproduce this issue so we can fix it?
-      placeholder: 1. Open the bag while jumping...
+      placeholder: |
+        1. Open the bank
+        2. Click the purchase button
     validations:
       required: true
+  - type: textarea
+    id: lua-error
+    attributes:
+      label: Lua error (BugSack)
+      description: Install BugGrabber and BugSack, reproduce the problem and paste the full error text, including the stack and locals.
+      render: text
+    validations:
+      required: false
   - type: checkboxes
     id: addon-verify
     attributes:
       label: Verification
-      description: Please ensure you have done the following items
       options:
-        - label: I have disabled all other addons and made sure this bug is triggered only with AdiBags enabled
-          required: true
+        - label: The problem also happens with only AdiBags Forever (and BugGrabber/BugSack) enabled
+          required: false

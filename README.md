@@ -38,14 +38,14 @@ Configuration: `/adibags`, the Blizzard options panel, or right-click on an empt
 
 ## Known limitations
 
-- **Bank:** tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown. Bank tab support has not been tested in game yet.
+- **Bank:** the bank tab support has not been tested in game yet. If something does not work at the bank, please [open an issue](https://github.com/DocCr0c/AdiBags-Forever/issues). Tab names, tab icons and the per-tab deposit settings of Blizzard's bank window are not shown.
 - **Keyring:** the Forever keyring is not shown in the AdiBags window yet.
 - **Settings:** during the Forever beta the client did not load saved addon settings after a restart. If your AdiBags settings reset on every login, that is a client issue, not an AdiBags one.
 - The port has only been tested on WoW: Forever. Plugins written for AdiBags may need their own updates.
 
 ## Reporting bugs
 
-Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
+Open an issue at <https://github.com/DocCr0c/AdiBags-Forever/issues> and use the bug report form. Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
 
 ## License
 
