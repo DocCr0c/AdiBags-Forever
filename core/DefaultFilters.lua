@@ -59,6 +59,7 @@ function addon:SetupDefaultFilters()
 	local JEWELRY = L['Jewelry']
 	local EQUIPMENT = L['Equipment']
 	local AMMUNITION = L['Ammunition']
+	local QUIVER = _G.Enum.ItemClass.Quiver and GetItemClassInfo(_G.Enum.ItemClass.Quiver)
 
 	-- Define global ordering
 	self:SetCategoryOrders{
@@ -268,6 +269,11 @@ function addon:SetupDefaultFilters()
 					category = equipCategories[equipSlot] or _G[equipSlot]
 				elseif rule == 'slot' then
 					category = _G[equipSlot]
+				end
+				-- AdiBags Forever: quivers and ammo pouches report INVTYPE_BAG; keep them with the ammunition
+				if equipSlot == "INVTYPE_BAG" and rule == 'category' and slotData.itemId
+					and ((QUIVER and slotData.class == QUIVER) or (C_Item and C_Item.GetItemFamily and bit.band(C_Item.GetItemFamily(slotData.itemId) or 0, 0x3) ~= 0)) then
+					category = AMMUNITION
 				end
 				if category == ARMOR and self.db.profile.armorTypes and slotData.subclass then
 					category = slotData.subclass

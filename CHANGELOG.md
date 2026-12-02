@@ -36,4 +36,6 @@ Dates are in ISO format.
 - `/adibags` enables the bundled options addon `AdiBags_Config` for the character when the client reports it as disabled, then loads it.
 - Item level: no level number on arrows and bullets; it overlapped the quiver tag ("Kö").
 - Equipment filter: arrows, bullets and quivers go to an own "Ammunition" section instead of a second "Miscellaneous" section.
+- Equipment filter: quivers and ammo pouches, which the client reports as bags, also go to the "Ammunition" section.
+- Options window title reads "AdiBags Forever <version>".
 - Issue forms: the bug report form asks for the AdiBags Forever version, the area (bags, bank, options) and the BugSack error text; the upstream maintainer is no longer auto-assigned. README and release texts note that the bank tab support is not tested in game yet and link the issue tracker and a bug report form for players without a GitHub account.
