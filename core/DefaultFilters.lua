@@ -229,7 +229,7 @@ function addon:SetupDefaultFilters()
 	do
 		local equipCategories = {
 			INVTYPE_2HWEAPON = WEAPON,
-			INVTYPE_AMMO = MISCELLANEOUS,
+			INVTYPE_AMMO = AMMUNITION, -- AdiBags Forever: own section instead of a second "Miscellaneous"
 			INVTYPE_BAG = MISCELLANEOUS,
 			INVTYPE_BODY = MISCELLANEOUS,
 			INVTYPE_CHEST = ARMOR,
@@ -241,7 +241,7 @@ function addon:SetupDefaultFilters()
 			INVTYPE_HOLDABLE = WEAPON,
 			INVTYPE_LEGS = ARMOR,
 			INVTYPE_NECK = JEWELRY,
-			INVTYPE_QUIVER = MISCELLANEOUS,
+			INVTYPE_QUIVER = AMMUNITION,
 			INVTYPE_RANGED = WEAPON,
 			INVTYPE_RANGEDRIGHT = WEAPON,
 			INVTYPE_RELIC = JEWELRY,

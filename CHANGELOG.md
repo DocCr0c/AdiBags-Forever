@@ -34,3 +34,5 @@ Dates are in ISO format.
 - Fixed load errors found in the first in-game test: the reagent bank update table and the "Deposit reagents" option are only built where the reagent bank exists, and the item category options skip item classes the client does not have (no glyphs on Forever).
 - Item overlays read the item quality through the `C_Container.GetContainerItemInfo` wrapper; the old code read the 4th return value, which is a table field on Forever.
 - `/adibags` enables the bundled options addon `AdiBags_Config` for the character when the client reports it as disabled, then loads it.
+- Item level: no level number on arrows and bullets; it overlapped the quiver tag ("Kö").
+- Equipment filter: arrows, bullets and quivers go to an own "Ammunition" section instead of a second "Miscellaneous" section.

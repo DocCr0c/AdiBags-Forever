@@ -164,6 +164,7 @@ function mod:UpdateButton_Retail(event, button)
 			level = item and item:GetCurrentItemLevel() or 0
 			if level >= settings.minLevel
 				and (quality ~= ITEM_QUALITY_POOR or not settings.ignoreJunk)
+				and loc ~= "INVTYPE_AMMO" -- AdiBags Forever: arrows/bullets have no meaningful item level
 				and (loc ~= "" and loc ~= "INVTYPE_NON_EQUIP_IGNORE" or not settings.equippableOnly)
 				and (quality ~= ITEM_QUALITY_HEIRLOOM or not settings.ignoreHeirloom)
 				and colorSchemes[settings.colorScheme] ~= nil
