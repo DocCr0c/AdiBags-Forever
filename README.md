@@ -1,71 +1,50 @@
-# AdiBags 
+# AdiBags Forever
 
-[![Discord Banner 2](https://discordapp.com/api/guilds/1063213796845428876/widget.png?style=banner2)](https://discord.gg/a6DQuK8hV7)
+**Unofficial port of [AdiBags](https://github.com/AdiAddons/AdiBags) for World of Warcraft: Forever.**
 
-AdiBags is a World of Warcraft addon that displays the contents of your bags in single view, distributed into several sections using smart filters. It is heavily inspired by Nargiddley's Baggins.
+AdiBags Forever shows the contents of your bags in a single window and sorts the items into sections with smart filters. It is the original AdiBags by Adirelle and its contributors, adapted to the WoW: Forever client (patch 1.60.x, `## Interface: 16001`).
 
-Configuration is available through Blizzard addon panel, the `/adibags` chat command, and by configuring "right-click to open options" and right clicking on any blank space in the bag window.
+> This is not an official AdiBags release. Please do not report problems with this port to the original AdiBags project. Use the issue tracker of this repository instead.
 
-## Main Features
+## Credits
 
-### Filter Partitions
-AdiBags will automatically filter and group items into partitions so that all like-items are always grouped together. AdiBags tries to make sure there are intelligent defaults that require little-to-no out of the box configuration for item grouping. The partitions them selves are laid out automatically as well, with no human interaction. The result is a beautiful item and bag experience, right from the start!
-<p align="center">
-  <span><img width="570" height="625" src="https://i.imgur.com/PyCfmcR.gif"></span>
-  <br>
-  <i>Automatic filters based on Auction House categories, gear sets, and more!</i>
-</p>
+- **AdiBags** was created by **Adirelle** and is maintained by the AdiBags contributors.
+  Original repository: <https://github.com/AdiAddons/AdiBags>
+- AdiBags Forever is based on upstream commit `10808e8` (version 1.10.29, 2024-09-07). The full upstream history is kept in this repository.
+- All credit for the addon itself goes to the original authors. The port only adds the changes needed for WoW: Forever, listed in [CHANGELOG.md](CHANGELOG.md).
 
-### Character Currencies
-AdiBags supports in-frame display of currencies. The specific currencies to display can be configured in the options panel, and currency display supports a dynamic layout that grows to
-the number of columns configured.
-<p align="center">
-  <span><img width="417" height="160" src="https://i.imgur.com/dXICYfR.gif"></span>
-  <br>
-  <i>Currencies viewable directly in your bags.</i>
-</p>
+## What is different from AdiBags
 
-### Full-text Item Searching
-AdiBags has built-in support for item searching based on item names. Results are highlighted directly in the bag frame so they can be utilized right away.
-<p align="center">
-  <span><img width="417" height="160" src="https://i.imgur.com/9Vc98w8.gif"></span>
-  <br>
-  <i>Items fade away when they don't match a search term.</i>
-</p>
+- Loads on WoW: Forever only (`AdiBags_Forever.toc`). The TOC files for Retail and the Classic flavours are removed.
+- Detects the Forever client (`WOW_PROJECT_CAMELOT`) and uses the retail code paths.
+- Supports the Forever bag layout: backpack, four bags and the reagent bag. Code for the reagent bank and the Warband bank, which Forever does not have, is switched off.
+- The upstream "this addon is deprecated" popup is removed.
 
+Changes are dated in [CHANGELOG.md](CHANGELOG.md). Modification notice: this repository contains modified versions of the AdiBags source files, changed from 2026-12-02 on.
 
-## Modules
+## Installation
 
-Users can write their own modules that integrate with AdiBags to extend the AddOn's functionality. There are two modules for AdiBags written by the authors:
-* [AdiBags_Outfitter](https://www.curseforge.com/wow/addons/adibags_outfitter)
-  * Add filters for the excellent [Outfitter](https://www.curseforge.com/wow/addons/outfitter) addon item sets
-* [AdiBags_PT3Filter](https://www.curseforge.com/wow/addons/adibags-pt3filter)
-  * Add filters based on [LibPeriodicTable-3.1](https://www.curseforge.com/wow/addons/libperiodictable-3-1) categories
+1. Download the latest `AdiBags` zip file.
+2. Close WoW: Forever.
+3. Extract the zip into the Forever AddOns folder, so that you get `..._forever_/Interface/AddOns/AdiBags/` and `..._forever_/Interface/AddOns/AdiBags_Config/`.
+4. Remove any other copy of AdiBags from that folder first.
+5. Start the game and enable "AdiBags Forever" in the addon list.
 
- Feel free to submit your own modules in this readme!
+The folder is named `AdiBags` on purpose: existing AdiBags plugins that declare `## Dependencies: AdiBags` keep working.
 
-## Tips & Tricks
+Configuration: `/adibags`, the Blizzard options panel, or right-click on an empty spot in the bag window (if enabled).
 
-* Custom item sections can be created using the "manual filter" option in the configuration panel. Items can then be dragged and dropped on section titles to reassign that item permanently to that section.
+## Known limitations
 
+- **Bank:** in this version the bank still opens in Blizzard's own bank window. Support for Forever's bank tabs is planned.
+- **Keyring:** the Forever keyring is not shown in the AdiBags window yet.
+- **Settings:** during the Forever beta the client did not load saved addon settings after a restart. If your AdiBags settings reset on every login, that is a client issue, not an AdiBags one.
+- The port has only been tested on WoW: Forever. Plugins written for AdiBags may need their own updates.
 
-## Known Issues, Bugs, and Feature Requests
+## Reporting bugs
 
-We welcome all bug reports and feature requests, though we can't promise every single feature will be implemented. Please report any issues or feature requests via GitHub issues.
-
-We highly suggest installing both [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) in order to capture bugs in AdiBags. These bug messages should then be used in any bug reports filed through GitHub issues.
-
-## Roadmap and Future Thoughts
-
-### Guild Bank
-AdiBags is an abstraction on top of Blizzard bags, and does not work to make Blizzard bags consistent or sorted. Due to this abstraction, two users of AdiBags accessing the same underlying store, such as a guild bank, may see two different views. For this reason, we've shied away from implementing a Guild Bank for now. However, there is renewed interest in solving this problem overall, so stay tuned for changes in this space.
-
-### Alt Bags and Bank
-For the moment, alt bags and banks are not supported. Once we invest a bit more time into our abstraction engine, we may revisit this as an added feature.
-
-### In-Depth Filter Editing
-
-There are no plans to add a fully featured, scriptable, or logic/waterfall based filtering engine at this time.
+Install [BugGrabber](https://www.curseforge.com/wow/addons/bug-grabber) and [BugSack](https://www.curseforge.com/wow/addons/bugsack) and include the full error text in your report.
 
 ## License
-AdiBags is licensed under the GNU General Public License version 3.
+
+AdiBags Forever is free software under the **GNU General Public License v3** (or later), like the original AdiBags. See [LICENSE](LICENSE). All original copyright notices are kept.
