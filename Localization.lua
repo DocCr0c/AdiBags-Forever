@@ -371,6 +371,8 @@ L["%s is: %s."] = true
 L["Auto-sort can cause freeze when the bag is closed."] = true
 L["Bag #%d"] = true
 L["Bank bag #%d"] = true
+L["Bank tabs"] = true
+L["Use the purchase button of this panel to buy the next tab."] = true
 L["Click to swap between %s and %s."] = true
 L["Click to toggle the equipped bag panel, so you can change them."] = true
 L["Close"] = true
@@ -707,6 +709,8 @@ L["Enter the name, link or itemid of the item to associate with the section. You
 L["Enter the name of the section to associate with the item."] = "Gib den Namen des Bereiches ein, der dem Gegenstand zugewiesen werden soll"
 L["Equipment"] = "Ausrüstung"
 L["Equipped bags"] = "Angelegte Taschen"
+L["Bank tabs"] = "Bankfächer"
+L["Use the purchase button of this panel to buy the next tab."] = "Kaufe das nächste Fach mit der Kaufen-Schaltfläche dieser Leiste."
 L["Filter"] = "Filter"
 L["Filtering information"] = "Filterinformationen"
 L["Filters"] = "Filter"

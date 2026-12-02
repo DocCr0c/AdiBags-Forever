@@ -483,6 +483,12 @@ function containerProto:OnShow()
 	self:RegisterEvent('AUCTION_MULTISELL_FAILURE', "ResumeUpdates")
 	self:ResumeUpdates()
 	containerParentProto.OnShow(self)
+	if self.isBank and addon.hasBankTabs and C_Bank.FetchNumPurchasedBankTabs(Enum.BankType.Character) == 0 then
+		-- Without a purchased tab the bank has no slots at all. Show the tab panel,
+		-- which contains the button that purchases the first (free) tab.
+		self.BagSlotButton:SetChecked(true)
+		self.BagSlotPanel:Show()
+	end
 end
 
 function containerProto:OnHide()
@@ -819,6 +825,15 @@ local function FilterByBag(slotData)
 	local name
 	if bag == BACKPACK_CONTAINER then
 		name = L['Backpack']
+	elseif addon.hasBankTabs and addon.BAG_IDS.BANK_ONLY[bag] then
+		-- WoW: Forever bank tabs: bag IDs CharacterBankTab_1 (6) to CharacterBankTab_9 (14).
+		-- Tab 1 is the base bank, the other tabs are the bank bags.
+		local tab = bag - Enum.BagIndex.CharacterBankTab_1 + 1
+		if tab == 1 then
+			name = L['Bank']
+		else
+			name = format(L["Bank bag #%d"], tab - 1)
+		end
 	elseif bag == BANK_CONTAINER then
 		name = L['Bank']
 	elseif bag == REAGENTBANK_CONTAINER then
