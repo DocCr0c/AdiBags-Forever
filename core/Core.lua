@@ -305,6 +305,12 @@ do
 	function addon:OpenOptions(...)
 		self.OpenOptions = CouldNotLoad
 		local loaded, reason = LoadAddOn(configAddonName)
+		if not loaded and reason == "DISABLED" and C_AddOns and C_AddOns.EnableAddOn then
+			-- The options addon ships with AdiBags; it can end up disabled for a character
+			-- (for example after reinstalling the folders). Enable it and try once more.
+			C_AddOns.EnableAddOn(configAddonName, UnitName("player"))
+			loaded, reason = LoadAddOn(configAddonName)
+		end
 		if not loaded then
 			why = _G['ADDON_'..reason]
 		end
