@@ -16,5 +16,9 @@ Dates are in ISO format.
 - Build bag and bank IDs from `Enum.BagIndex`; no reagent bank and no Warband bank on Forever.
 - Gear set filter: use `EquipmentManager_GetLocationData` where `EquipmentManager_UnpackLocation` is gone.
 - Skip reagent bank buttons, events and sort hooks the client does not have.
-- Keep the bank in Blizzard's window until bank tabs are supported.
+- Keep the bank in Blizzard's window until bank tabs are supported (superseded by the bank tab support below).
 - Options item lists: use `C_Item.PickupItem`.
+- Bank: show the Forever character bank tabs (bag IDs 6 to 14) in the AdiBags bank window again; sort with `C_Container.SortBank`.
+- Bank: the bag panel shows the sockets of tabs 2 to 9 and a purchase button based on Blizzard's `BankPanelPurchaseButtonScriptTemplate`; it opens automatically while no tab is purchased.
+- Bank Switcher: pass the bank type to `UseContainerItem`, so items move into the bank.
+- Added the strings "Bank tabs" and the tab purchase hint (English, German).

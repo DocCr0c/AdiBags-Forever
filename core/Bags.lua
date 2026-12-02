@@ -31,6 +31,8 @@ local IsBagOpen = _G.IsBagOpen
 local CloseBankFrame = C_Bank and _G.C_Bank.CloseBankFrame or _G.CloseBankFrame
 local SortBags = C_Container and _G.C_Container.SortBags or _G.SortBags
 local SortBankBags = C_Container and _G.C_Container.SortBankBags or _G.SortBankBags
+-- Bank tab clients (WoW: Forever) sort the character bank with C_Container.SortBank(bankType).
+local SortBank = C_Container and _G.C_Container.SortBank
 local SortReagentBankBags = C_Container and _G.C_Container.SortReagentBankBags or _G.SortReagentBankBags
 local ipairs = _G.ipairs
 local pairs = _G.pairs
@@ -241,10 +243,6 @@ do
 	-- L["Bank"]
 	local bank = addon:NewBag("Bank", 20, true, 'AceHook-3.0')
 
-	-- The bank tab model (retail 11.2+, WoW: Forever) is not supported yet. Until it is,
-	-- the bank module stays disabled there and Blizzard's own bank window is used.
-	bank.unsupported = addon.hasBankTabs
-
 	local UIHider = CreateFrame("Frame")
 	UIHider:Hide()
 
@@ -302,6 +300,8 @@ do
 		PlaySound(SOUNDKIT.UI_BAG_SORTING_01)
 		if isReagentBank and SortReagentBankBags then
 			SortReagentBankBags()
+		elseif addon.hasBankTabs and SortBank then
+			SortBank(Enum.BankType.Character)
 		else
 			SortBankBags()
 		end

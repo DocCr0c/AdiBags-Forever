@@ -182,7 +182,8 @@ local containerButtonPool = addon:CreatePool(buttonClass)
 local bankButtonPool = addon:CreatePool(bankButtonClass)
 
 function addon:AcquireItemButton(container, bag, slot)
-	if bag == BANK_CONTAINER or bag == REAGENTBANK_CONTAINER then
+	-- Bank tabs (WoW: Forever) are regular containers; there, -1 is the keyring, not the bank.
+	if not addon.hasBankTabs and (bag == BANK_CONTAINER or bag == REAGENTBANK_CONTAINER) then
 		return bankButtonPool:Acquire(container, bag, slot)
 	else
 		return containerButtonPool:Acquire(container, bag, slot)
