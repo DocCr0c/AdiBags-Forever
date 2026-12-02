@@ -105,13 +105,14 @@ function addon:OnInitialize()
 	end, true)
 
 	if addon.isRetail then
-		-- Disable the reagent bag tutorial
-		C_CVar.SetCVarBitfield("closedInfoFrames", LE_FRAME_TUTORIAL_EQUIP_REAGENT_BAG, true)
+		-- Disable the reagent bag tutorial (the constant may not exist on every client)
+		if LE_FRAME_TUTORIAL_EQUIP_REAGENT_BAG then
+			C_CVar.SetCVarBitfield("closedInfoFrames", LE_FRAME_TUTORIAL_EQUIP_REAGENT_BAG, true)
+		end
 		C_CVar.SetCVar("professionToolSlotsExampleShown", 1)
 		C_CVar.SetCVar("professionAccessorySlotsExampleShown", 1)
 	end
 
-  self:Deprecation()
 	self:Debug('Initialized')
 end
 
@@ -122,7 +123,9 @@ function addon:OnEnable()
 	self:RegisterEvent('BAG_UPDATE')
 	self:RegisterEvent('BAG_UPDATE_DELAYED')
 	self:RegisterBucketEvent('PLAYERBANKSLOTS_CHANGED', 0.01, 'BankUpdated')
-	if addon.isRetail then
+	-- The reagent bank and its event were removed in retail 11.2 and do not exist on WoW: Forever.
+	-- Registering an unknown event raises an error on these clients.
+	if addon.isRetail and addon.hasReagentBank then
 		self:RegisterBucketEvent('PLAYERREAGENTBANKSLOTS_CHANGED', 0.01, 'ReagentBankUpdated')
 	end
 
@@ -165,7 +168,7 @@ function addon:OnEnable()
 		if module.isFilter then
 			module:SetEnabledState(self.db.profile.filters[module.moduleName])
 		elseif module.isBag then
-			module:SetEnabledState(self.db.profile.bags[module.bagName])
+			module:SetEnabledState(self.db.profile.bags[module.bagName] and not module.unsupported)
 		else
 			module:SetEnabledState(self.db.profile.modules[module.moduleName])
 		end
@@ -393,7 +396,7 @@ function addon:ConfigChanged(vars)
 			elseif strmatch(name, 'bags%.') then
 				local _, bagName = strsplit('.', name)
 				local bag = self:GetModule(bagName)
-				local enabled = self.db.profile.bags[bagName]
+				local enabled = self.db.profile.bags[bagName] and not bag.unsupported
 				if enabled and not bag:IsEnabled() then
 					bag:Enable()
 				elseif not enabled and bag:IsEnabled() then
@@ -452,7 +455,8 @@ do
 	function addon:UpdateInteractingFrame(event, kind)
 		local new
 		if event == "PLAYER_INTERACTION_MANAGER_FRAME_SHOW" then
-			if kind == Enum.PlayerInteractionType.Banker then
+			if kind == Enum.PlayerInteractionType.Banker or
+			(Enum.PlayerInteractionType.CharacterBanker and kind == Enum.PlayerInteractionType.CharacterBanker) then
 				new = "BANKFRAME"
 			elseif kind == Enum.PlayerInteractionType.Merchant or
 			kind == Enum.PlayerInteractionType.Auctioneer or

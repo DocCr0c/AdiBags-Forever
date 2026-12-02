@@ -241,6 +241,10 @@ do
 	-- L["Bank"]
 	local bank = addon:NewBag("Bank", 20, true, 'AceHook-3.0')
 
+	-- The bank tab model (retail 11.2+, WoW: Forever) is not supported yet. Until it is,
+	-- the bank module stays disabled there and Blizzard's own bank window is used.
+	bank.unsupported = addon.hasBankTabs
+
 	local UIHider = CreateFrame("Frame")
 	UIHider:Hide()
 
@@ -284,7 +288,7 @@ do
 
 	function bank:PreOpen()
 		self.hooks[BankFrame].Show(BankFrame)
-		if addon.isRetail and addon.db.profile.autoDeposit and not IsModifierKeyDown() then
+		if addon.hasReagentBank and DepositReagentBank and addon.db.profile.autoDeposit and not IsModifierKeyDown() then
 			DepositReagentBank()
 		end
 	end
@@ -296,7 +300,7 @@ do
 
 	function bank:Sort(isReagentBank)
 		PlaySound(SOUNDKIT.UI_BAG_SORTING_01)
-		if isReagentBank then
+		if isReagentBank and SortReagentBankBags then
 			SortReagentBankBags()
 		else
 			SortBankBags()

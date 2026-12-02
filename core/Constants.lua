@@ -25,7 +25,11 @@ local addon = LibStub('AceAddon-3.0'):GetAddon(addonName)
 local L = addon.L
 
 -- Constants for detecting WoW version.
-addon.isRetail = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE
+-- WoW: Forever (game type "Camelot") runs the retail client but reports its own
+-- project ID (WOW_PROJECT_CAMELOT = 18) since build 1.60.1.70170. The global is
+-- only defined on that client, so the nil check is required.
+addon.isForever = _G.WOW_PROJECT_CAMELOT ~= nil and WOW_PROJECT_ID == _G.WOW_PROJECT_CAMELOT
+addon.isRetail = WOW_PROJECT_ID == WOW_PROJECT_MAINLINE or addon.isForever
 addon.isClassic = WOW_PROJECT_ID == WOW_PROJECT_CLASSIC
 addon.isBCC = WOW_PROJECT_ID == WOW_PROJECT_BURNING_CRUSADE_CLASSIC
 addon.isWrath = WOW_PROJECT_ID == WOW_PROJECT_WRATH_CLASSIC
@@ -53,17 +57,44 @@ local BANK = {}
 local BANK_ONLY = {}
 local REAGENTBANK_ONLY = {}
 
+-- Collects the contiguous Enum.BagIndex members "<prefix>1", "<prefix>2", ...
+-- This sizes the bank tab tables from the client itself (6 character tabs on
+-- live retail, 9 on WoW: Forever) instead of hard-coded numbers.
+local function CollectBagIndices(prefix, into)
+	local index = 1
+	while Enum.BagIndex and Enum.BagIndex[prefix..index] do
+		local id = Enum.BagIndex[prefix..index]
+		into[id] = id
+		index = index + 1
+	end
+	return index > 1
+end
+
+-- Since retail 11.2 (and on WoW: Forever) the bank is a set of purchasable tabs
+-- with their own container IDs. The old bank container (-1), bank bag slots and
+-- the reagent bank no longer exist on these clients.
+addon.hasBankTabs = Enum.BagIndex ~= nil and Enum.BagIndex.CharacterBankTab_1 ~= nil
+addon.hasReagentBank = Enum.BagIndex ~= nil and Enum.BagIndex.Reagentbank ~= nil
+
 if addon.isRetail then
 
-	-- Bags
-	for i = 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS do BAGS[i] = i end
+	-- Bags (backpack, four bags and the reagent bag)
+	for i = 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS or REAGENTBAG_CONTAINER do BAGS[i] = i end
 
-	-- Base bank bags
-	BANK_ONLY = { [BANK_CONTAINER] = BANK_CONTAINER }
-	for i = NUM_TOTAL_EQUIPPED_BAG_SLOTS + 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS + NUM_BANKBAGSLOTS do BANK_ONLY[i] = i end
+	if addon.hasBankTabs then
+		-- Character bank tabs. WoW: Forever has no Warband bank, and its account
+		-- tabs are not usable, so they are left out.
+		CollectBagIndices("CharacterBankTab_", BANK_ONLY)
+	else
+		-- Base bank bags
+		BANK_ONLY = { [BANK_CONTAINER] = BANK_CONTAINER }
+		for i = NUM_TOTAL_EQUIPPED_BAG_SLOTS + 1, NUM_TOTAL_EQUIPPED_BAG_SLOTS + NUM_BANKBAGSLOTS do BANK_ONLY[i] = i end
+	end
 
 	--- Reagent bank bags
-	REAGENTBANK_ONLY = { [REAGENTBANK_CONTAINER] = REAGENTBANK_CONTAINER }
+	if addon.hasReagentBank then
+		REAGENTBANK_ONLY = { [REAGENTBANK_CONTAINER] = REAGENTBANK_CONTAINER }
+	end
 
 	-- All bank bags
 	for _, bags in ipairs { BANK_ONLY, REAGENTBANK_ONLY } do

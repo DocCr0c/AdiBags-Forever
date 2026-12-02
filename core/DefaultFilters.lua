@@ -28,6 +28,9 @@ function addon:SetupDefaultFilters()
 	local BANK_CONTAINER = _G.BANK_CONTAINER or ( Enum.BagIndex and Enum.BagIndex.Bank ) or -1
 	local BANK_CONTAINER_INVENTORY_OFFSET = _G.BANK_CONTAINER_INVENTORY_OFFSET
 	local EquipmentManager_UnpackLocation = _G.EquipmentManager_UnpackLocation
+	-- Midnight-based clients (including WoW: Forever) removed UnpackLocation;
+	-- GetLocationData returns a table instead (isBags, isBank, bag, slot).
+	local EquipmentManager_GetLocationData = _G.EquipmentManager_GetLocationData
 	local format = _G.format
 	local GetContainerItemQuestInfo = C_Container and _G.C_Container.GetContainerItemQuestInfo or _G.GetContainerItemQuestInfo
 	local GetEquipmentSetInfo = _G.C_EquipmentSet.GetEquipmentSetInfo
@@ -116,17 +119,25 @@ function addon:SetupDefaultFilters()
 							if location ~= 0 and location ~= 1 and itemIDs[invId] ~= 0 then
 								local player, bank, bags, voidstorage, slot, container
 								local slotId
-								if addon.isWrath or addon.isCata then
-									player, bank, bags, slot, container  = EquipmentManager_UnpackLocation(location)
+								if not EquipmentManager_UnpackLocation and EquipmentManager_GetLocationData then
+									-- Equipped items need no slot, so only bag and bank locations count.
+									local data = EquipmentManager_GetLocationData(location)
+									if data and (data.isBags or data.isBank) and data.bag and data.slot then
+										slotId = GetSlotId(data.bag, data.slot)
+									end
 								else
-									player, bank, bags, voidstorage, slot, container  = EquipmentManager_UnpackLocation(location)
-								end
-								if bags and slot and container then
-									slotId = GetSlotId(container, slot)
-								elseif bank and slot then
-									slotId = GetSlotId(BANK_CONTAINER, slot - BANK_CONTAINER_INVENTORY_OFFSET)
-								elseif not (player or voidstorage) or not slot then
-									missing = true
+									if addon.isWrath or addon.isCata then
+										player, bank, bags, slot, container  = EquipmentManager_UnpackLocation(location)
+									else
+										player, bank, bags, voidstorage, slot, container  = EquipmentManager_UnpackLocation(location)
+									end
+									if bags and slot and container then
+										slotId = GetSlotId(container, slot)
+									elseif bank and slot then
+										slotId = GetSlotId(BANK_CONTAINER, slot - BANK_CONTAINER_INVENTORY_OFFSET)
+									elseif not (player or voidstorage) or not slot then
+										missing = true
+									end
 								end
 								if slotId and not self.slots[slotId] then
 									self.slots[slotId] = name

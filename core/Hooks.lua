@@ -65,7 +65,10 @@ do
 	end
 
 	function IterateBuiltInContainers()
-		if addon:GetInteractingWindow() == "BANKFRAME" then
+		if addon.hasBankTabs then
+			-- Bank tabs are not container frames; Blizzard's bank window shows them.
+			return iter, NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS, -1
+		elseif addon:GetInteractingWindow() == "BANKFRAME" then
 			if addon.isRetail then
 				return iter, NUM_TOTAL_EQUIPPED_BAG_SLOTS+1 + NUM_BANKBAGSLOTS, -1
 			else

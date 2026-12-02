@@ -216,7 +216,8 @@ function containerProto:OnCreate(name, isBank, bagObject)
 	self.Anchor = anchor
 
 	if addon.isRetail then
-		if self.isBank then
+		-- Reagent bank tab and deposit button only where the reagent bank exists
+		if self.isBank and addon.hasReagentBank then
 			self:CreateReagentTabButton()
 			self:CreateDepositButton()
 		end
@@ -275,8 +276,12 @@ function containerProto:OnCreate(name, isBank, bagObject)
 		-- Force full layout on sort
 		if isBank then
 			if C_Container then
-				hooksecurefunc(C_Container, 'SortBankBags', ForceFullLayout)
-				hooksecurefunc(C_Container, 'SortReagentBankBags', ForceFullLayout)
+				-- hooksecurefunc raises an error for a function the client does not have
+				for _, sortFunc in ipairs({ 'SortBankBags', 'SortBank', 'SortReagentBankBags' }) do
+					if C_Container[sortFunc] then
+						hooksecurefunc(C_Container, sortFunc, ForceFullLayout)
+					end
+				end
 			else
 				hooksecurefunc('SortBankBags', ForceFullLayout)
 				hooksecurefunc('SortReagentBankBags', ForceFullLayout)
