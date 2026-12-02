@@ -1,9 +1,9 @@
-## Interface: 20504
+## Interface: 16001
 
-## Title: AdiBags Configuration
-## Notes: Adirelle's bag addon.
+## Title: AdiBags Forever Configuration
+## Notes: Options for AdiBags Forever.
 ## IconAtlas: bag-main
-## Author: Adirelle
+## Author: Adirelle (original), AdiBags Forever contributors (port)
 ## Version: @project-version@
 ## X-Date: @project-date-iso@
 ## X-Part-Of: AdiBags

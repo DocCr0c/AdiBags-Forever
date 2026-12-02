@@ -16,17 +16,22 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with AdiBags.  If not, see <http://www.gnu.org/licenses/>.
+#
+# AdiBags Forever: unofficial port of AdiBags to WoW: Forever.
+# Modified 2026 by the AdiBags Forever contributors, see CHANGELOG.md.
 
-## Interface: 110002
+## Interface: 16001
 
-## Title: AdiBags
-## Notes: Adirelle's bag addon.
+## Title: AdiBags Forever
+## Notes: Unofficial port of Adirelle's bag addon AdiBags to WoW: Forever.
+## Category: Inventory
 ## IconAtlas: bag-main
-## Author: Adirelle
+## Author: Adirelle (original), AdiBags Forever contributors (port)
 ## Version: @project-version@
 ## SavedVariables: AdiBagsDB
 ## X-Date: @project-date-iso@
 ## X-License: GPL v3
+## X-Original-Website: https://github.com/AdiAddons/AdiBags
 ## OptionalDeps: LibStub, CallbackHandler-1.0, Ace3, LibSharedMedia-3.0, Scrap, BrainDead, SyLevel
 #@alpha@
 ## OptionalDeps: AdiDebug, BugSack, Swatter
