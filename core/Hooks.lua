@@ -66,7 +66,8 @@ do
 
 	function IterateBuiltInContainers()
 		if addon.hasBankTabs then
-			-- Bank tabs are not container frames; Blizzard's bank window shows them.
+			-- Bank tabs are never shown in Blizzard's container frames: AdiBags' bank
+			-- or, with the bank module disabled, Blizzard's bank window shows them.
 			return iter, NUM_TOTAL_EQUIPPED_BAG_SLOTS or NUM_BAG_SLOTS, -1
 		elseif addon:GetInteractingWindow() == "BANKFRAME" then
 			if addon.isRetail then

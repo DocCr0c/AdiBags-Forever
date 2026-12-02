@@ -47,8 +47,11 @@ end
 
 function mod:OnClickSectionHeader(_, header, button)
 	if button == "RightButton" then
+		-- On bank tab clients (WoW: Forever), an item moves from the bags into the bank
+		-- only when the bank type is given, as Blizzard's container buttons do.
+		local bankType = addon.hasBankTabs and Enum.BankType.Character or nil
 		for slotId, bag, slot in header.section:IterateContainerSlots() do
-			UseContainerItem(bag, slot)
+			UseContainerItem(bag, slot, nil, bankType)
 		end
 	end
 end

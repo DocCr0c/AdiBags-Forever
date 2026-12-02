@@ -123,6 +123,10 @@ function addon:OnEnable()
 	self:RegisterEvent('BAG_UPDATE')
 	self:RegisterEvent('BAG_UPDATE_DELAYED')
 	self:RegisterBucketEvent('PLAYERBANKSLOTS_CHANGED', 0.01, 'BankUpdated')
+	if addon.hasBankTabs then
+		-- A purchased tab or a bag put into or taken out of a tab socket changes the tab sizes.
+		self:RegisterBucketEvent({ 'BANK_TABS_CHANGED', 'BAG_CONTAINER_UPDATE' }, 0.01, 'BankTabsChanged')
+	end
 	-- The reagent bank and its event were removed in retail 11.2 and do not exist on WoW: Forever.
 	-- Registering an unknown event raises an error on these clients.
 	if addon.isRetail and addon.hasReagentBank then
@@ -338,6 +342,13 @@ end
 
 local updatedBags = {}
 local updatedBank = { [BANK_CONTAINER] = true }
+if addon.hasBankTabs then
+	-- Bank tab clients (WoW: Forever) have no generic bank container; -1 is the keyring there.
+	updatedBank = {}
+	for bag in pairs(addon.BAG_IDS.BANK_ONLY) do
+		updatedBank[bag] = true
+	end
+end
 local updatedReagentBank = {}
 if addon.isRetail then
 	updatedReagentBank = { [REAGENTBANK_CONTAINER] = true }
@@ -357,12 +368,21 @@ function addon:BAG_UPDATE_DELAYED(event)
 end
 
 function addon:BankUpdated(slots)
+	if addon.hasBankTabs then
+		-- On bank tab clients, item changes inside the tabs fire BAG_UPDATE. PLAYERBANKSLOTS_CHANGED
+		-- reports changes of the tab sockets (a bag put in or taken out), so update all tabs.
+		return self:SendMessage('AdiBags_BagUpdated', updatedBank)
+	end
 	-- Wrap several PLAYERBANKSLOTS_CHANGED into one AdiBags_BagUpdated message
 	for slot in pairs(slots) do
 		if slot > 0 and slot <= NUM_BANKGENERIC_SLOTS then
 			return self:SendMessage('AdiBags_BagUpdated', updatedBank)
 		end
 	end
+end
+
+function addon:BankTabsChanged()
+	return self:SendMessage('AdiBags_BagUpdated', updatedBank)
 end
 
 function addon:ReagentBankUpdated(slots)
