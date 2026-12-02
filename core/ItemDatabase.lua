@@ -68,7 +68,10 @@ function ItemDatabase:ReagentData(slotData)
   if not slotData.isCraftingReagent then return false end
   if not slotData.classID == TRADE_GOODS then return false end
   return {
-    expacName = addon.EXPANSION_MAP[slotData.expacID],
+    -- Fall back to the client's EXPANSION_NAME<n> for expansions missing from
+    -- EXPANSION_MAP (e.g. Midnight on the WoW: Forever client).
+    expacName = addon.EXPANSION_MAP[slotData.expacID]
+      or (slotData.expacID and _G["EXPANSION_NAME" .. slotData.expacID]),
     subclassName = addon.TRADESKILL_MAP[slotData.subclassID] or UNKNOWN,
   }
 end

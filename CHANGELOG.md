@@ -28,3 +28,4 @@ Dates are in ISO format.
 - Item links: parse links that start with the new quality color code (`|cnIQ4:`) correctly (upstream #1024).
 - Battle pets: read the species ID right after `battlepet:`, so caged pets no longer raise a `GetPetInfoBySpeciesID` error (upstream #1025, #1026).
 - Masque: register the group callback with `RegisterCallback`; Masque 11.2.6 turned `SetCallback` into a no-op (upstream #1029).
+- Trade goods split by expansion: fall back to the client's expansion name for expansions missing from the list (e.g. Midnight) instead of raising a Lua error.
