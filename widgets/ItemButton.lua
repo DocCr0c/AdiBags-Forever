@@ -516,7 +516,7 @@ function buttonProto:UpdateBorder(isolatedEvent)
 end
 
 function buttonProto:UpdateOverlay()
-	local _, _, _, quality = GetContainerItemInfo(self.bag, self.slot)
+	local quality = addon:GetContainerItemQuality(self.bag, self.slot)
 	SetItemButtonOverlay(self, self.itemId or self.itemLink or 0, quality)
 end
 
